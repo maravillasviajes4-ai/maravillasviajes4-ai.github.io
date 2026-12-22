@@ -1339,5 +1339,133 @@ document.addEventListener('keydown',function(e){
 lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(!zm&&Math.abs(d)>50)show(d<0?i+1:i-1);x0=null});
 })();
-</script><script>(function(){var im=document.querySelector('.hero .stage img.bus');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var y=Math.min(scrollY,900);im.style.setProperty('--py',(y*.18)+'px')})},{passive:true})})();</script></body>
+</script><script>(function(){var im=document.querySelector('.hero .stage img.bus');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var y=Math.min(scrollY,900);im.style.setProperty('--py',(y*.18)+'px')})},{passive:true})})();</script><!-- ===== Versión celular (solo pantallas de hasta 820px) ===== -->
+<style id="m-css">
+.m-only{display:none}
+@media (max-width:820px){
+.m-only{display:block}
+.wrap{padding:0 20px}
+.hero{padding:0 0 34px;min-height:0}
+.hero-grid{display:flex;flex-direction:column;padding:0}
+.hero-vis{display:none!important}
+.hero-copy{order:2;max-width:none;margin-top:-58px;position:relative;z-index:3;padding:0 20px;opacity:1!important;transform:none!important}
+.hero-copy .eyebrow,.hero-copy .lead{display:none}
+.hero .h1{font-size:clamp(2.5rem,12.4vw,3.6rem);line-height:1}
+.hero-cta{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:22px}
+.hero-cta .btn{padding:1rem .6rem}
+
+.m-shots{order:1;position:relative;height:min(64svh,580px);min-height:420px;width:100%;overflow:hidden;touch-action:pan-y}
+.m-shots img.s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity .8s,transform 5s ease-out}
+.m-shots img.s.on{opacity:1;transform:scale(1)}
+.m-shots::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,14,.6),transparent 22%,transparent 62%,rgba(11,13,14,.82) 88%,var(--ink))}
+.m-places{position:absolute;z-index:2;left:0;right:0;bottom:74px;display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.m-places button{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(11,13,14,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 13px 'Silka',sans-serif;transition:.3s}
+.m-places button.on{background:var(--green);border-color:var(--green)}
+.m-places button.on::before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;background:#fff;transform:rotate(-45deg)}
+.strip{display:none}
+
+/* servicios deslizables */
+#servicios{padding:44px 0 34px}
+#servicios .srv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 9vw 8px;scrollbar-width:none}
+#servicios .srv::-webkit-scrollbar,.m-places::-webkit-scrollbar,.m-tabs::-webkit-scrollbar{display:none}
+#servicios .srv .card{flex:0 0 82vw;min-height:430px;scroll-snap-align:center;opacity:.5!important;transform:scale(.94)!important;transition:opacity .35s,transform .35s!important;transition-delay:0s!important}
+#servicios .srv .card.act{opacity:1!important;transform:none!important}
+#servicios .card h3{font-size:1.55rem}
+#servicios .card p{font-size:.98rem}
+#servicios .card .num{display:none}
+.m-dots{display:flex;justify-content:center;margin-top:8px}
+.m-dots button{width:26px;height:32px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.m-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.35);transition:.3s}
+.m-dots button.on i{width:22px;background:var(--green)}
+
+/* en regla: tocar para ver */
+.reg{padding:46px 0}
+.reg-list li{cursor:pointer;align-items:flex-start;opacity:1;transform:none}
+.reg-list li>div{flex:1;padding-top:5px}
+.reg-list li span:not(.ck){display:block;max-height:0;overflow:hidden;opacity:0;transition:.35s}
+.reg-list li.open span:not(.ck){max-height:90px;opacity:1;margin-top:6px}
+.reg-list li::after{content:"+";font-size:1.4rem;color:var(--turq);line-height:1.4;transition:.3s}
+.reg-list li.open::after{transform:rotate(45deg)}
+.reg-list .ck{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.reg-list li.seen .ck{transform:scale(1)}
+
+/* unidad: pestañas */
+#unidad{padding:46px 0}
+.m-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+.m-tabs button{flex:none;min-height:44px;padding:0 17px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:600 14px 'Silka',sans-serif}
+.m-tabs button.on{background:var(--turq);border-color:var(--turq)}
+#unidad .cats{display:block;opacity:1;transform:none}
+#unidad .cats .cat{display:none}
+#unidad .cats .cat.act{display:flex;animation:min .4s ease}
+@keyframes min{from{opacity:0;transform:translateX(24px)}}
+.proc-side .chip19{display:none}
+#unidad .cat .cf .n{white-space:nowrap}
+#unidad .cats .cat .cv{height:min(210px,58vw)!important}
+
+header.on::before{background:rgba(11,13,14,.9);border-color:transparent}
+header.on .burger:not(.x) span{background:#fff}
+/* barra fija */
+.wa{display:none}
+.m-bar{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,13,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(110%);transition:transform .35s}
+.m-bar.on{transform:none}
+.m-bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:99px;font-weight:800;color:#fff;background:var(--green)}
+.m-bar a+a{background:var(--turq)}
+footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){.m-shots img.s,#unidad .cats .cat.act,.m-nada{transition:none;animation:none;transform:none}}
+</style>
+<script>
+(function(){
+if(!matchMedia('(max-width:820px)').matches) return;
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches, TEL='5493402482709';
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e}
+function btn(txt,cls){var b=el('button',cls);b.type='button';b.textContent=txt;return b}
+
+/* portada: destinos */
+var P=[['Cerro Uritorco','cc9c7a7aa3','50% 62%'],['La Plata','5de0dc8e24','50% 72%'],['Buenos Aires','56afb7d6ee','30% 68%'],['Villa Cura Brochero','b4a6f71b22','60% 72%'],['Con tu grupo','05d3b74e48','50% 60%']];
+var shots=el('div','m-shots'),places=el('div','m-places'),cur=0,timer;
+places.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});places.addEventListener('touchend',function(e){e.stopPropagation()},{passive:true});
+P.forEach(function(p,i){
+  var m=el('img','s'+(i?'':' on'));m.src=p[1]+'.webp';m.alt='Minibús de Maravillas Viajes, '+p[0];m.style.objectPosition=p[2];if(i)m.loading='lazy';shots.appendChild(m);
+  var b=btn(p[0],i?'':'on');b.onclick=function(){go(i);auto()};places.appendChild(b)});
+shots.appendChild(places);$('.hero-grid').appendChild(shots);
+function go(i){cur=(i+P.length)%P.length;$$('img.s',shots).forEach(function(m,k){m.classList.toggle('on',k===cur)});
+  $$('button',places).forEach(function(b,k){b.classList.toggle('on',k===cur);if(k===cur)places.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})})}
+function auto(){clearInterval(timer);if(!calm)timer=setInterval(function(){if(scrollY<300)go(cur+1)},4200)}
+function swipe(node,fn){var x,y;node.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  node.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)fn(dx<0?1:-1)},{passive:true})}
+swipe(shots,function(d){go(cur+d);auto()});auto();
+
+/* servicios deslizables */
+var srv=$('#servicios .srv'),cards=$$('.card',srv),dots=el('div','m-dots');
+srv.style.position='relative';
+cards.forEach(function(c,k){var b=btn('','');b.innerHTML='<i></i>';b.setAttribute('aria-label','Servicio '+(k+1));b.onclick=function(){srv.scrollTo({left:c.offsetLeft-(srv.clientWidth-c.offsetWidth)/2,behavior:'smooth'})};dots.appendChild(b)});
+srv.after(dots);
+function act(){var mid=srv.scrollLeft+srv.clientWidth/2,best=0,d=1e9;cards.forEach(function(c,k){var x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(x<d){d=x;best=k}});
+  cards.forEach(function(c,k){c.classList.toggle('act',k===best)});$$('button',dots).forEach(function(b,k){b.classList.toggle('on',k===best)})}
+srv.addEventListener('scroll',function(){requestAnimationFrame(act)},{passive:true});act();
+$('#servicios .sec-head .r').textContent='Deslizá y elegí el tuyo.';
+
+/* en regla */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.4});
+$$('.reg-list li').forEach(function(li,k){li.classList.remove('rv');li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-expanded',!k);if(!k)li.classList.add('open');
+  li.onclick=function(){li.setAttribute('aria-expanded',li.classList.toggle('open'))};
+  li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}};io.observe(li)});
+
+/* unidad: pestañas */
+var cats=$('#unidad .cats'),cs=$$('.cat',cats),tabs=el('div','m-tabs m-only'),ti=0;
+['Pasajeros','Por dentro','La unidad','Destinos'].forEach(function(t,k){var b=btn(t);b.onclick=function(){tab(k)};tabs.appendChild(b)});
+cats.before(tabs);
+function tab(k){ti=(k+cs.length)%cs.length;cs.forEach(function(c,j){c.classList.toggle('act',j===ti)});$$('button',tabs).forEach(function(b,j){b.classList.toggle('on',j===ti)})}
+swipe(cats,function(d){tab(ti+d)});tab(0);
+
+/* barra fija */
+var bar=el('div','m-bar m-only','<a href="https://wa.me/'+TEL+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://maravillasviajes4-ai.github.io/cotizador-maravillas" target="_blank" rel="noopener">Cotizar mi viaje</a>');
+document.body.appendChild(bar);
+function bs(){bar.classList.toggle('on',scrollY>520)}
+addEventListener('scroll',bs,{passive:true});bs();
+})();
+</script>
+</body>
 </html>
